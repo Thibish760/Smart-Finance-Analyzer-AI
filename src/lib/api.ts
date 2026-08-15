@@ -90,8 +90,6 @@ async function clientSideParseCSV(file: File): Promise<Transaction[]> {
           type,
           category: 'Other',
           merchant: desc.slice(0, 20),
-          status: 'completed',
-          account: 'Primary Account'
         });
       }
     }
