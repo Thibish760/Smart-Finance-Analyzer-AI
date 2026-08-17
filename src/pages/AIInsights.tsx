@@ -1,6 +1,7 @@
 import React from 'react';
 import { TrendingUp, PiggyBank, ShieldAlert } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import type { AIInsight } from '../types';
 
 export const AIInsights: React.FC = () => {
   const { aiInsights } = useAuth();
@@ -24,7 +25,7 @@ export const AIInsights: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            {aiInsights.filter(i => i.type === 'spending').map(item => (
+            {aiInsights.filter((i: AIInsight) => i.type === 'spending').map((item: AIInsight) => (
               <div key={item.id} className="glass-card rounded-xl p-4 border border-border space-y-2">
                 <span className="text-[10px] font-bold text-accent bg-accent/15 px-2 py-0.5 rounded border border-accent/20">
                   Spending Trend
@@ -43,7 +44,7 @@ export const AIInsights: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            {aiInsights.filter(i => i.type === 'opportunity').map(item => (
+            {aiInsights.filter((i: AIInsight) => i.type === 'opportunity').map((item: AIInsight) => (
               <div key={item.id} className="glass-card rounded-xl p-4 border border-success/30 space-y-2">
                 <span className="text-[10px] font-bold text-success bg-success/15 px-2 py-0.5 rounded border border-success/20">
                   Potential Savings
@@ -62,7 +63,7 @@ export const AIInsights: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            {aiInsights.filter(i => i.type === 'risk').map(item => (
+            {aiInsights.filter((i: AIInsight) => i.type === 'risk').map((item: AIInsight) => (
               <div key={item.id} className="glass-card rounded-xl p-4 border border-warning/30 space-y-2">
                 <span className="text-[10px] font-bold text-warning bg-warning/15 px-2 py-0.5 rounded border border-warning/20">
                   Attention Required

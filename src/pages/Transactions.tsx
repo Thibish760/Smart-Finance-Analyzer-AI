@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Filter, Plus, Edit2, Trash2, ArrowUpDown, Download } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, ArrowUpDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import type { Transaction } from '../types';
 import { TransactionModal } from '../components/transactions/TransactionModal';

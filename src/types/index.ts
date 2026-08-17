@@ -12,6 +12,8 @@ export interface Transaction {
   amount: number;
   payment_method?: string;
   created_at?: string;
+  status?: string;
+  account?: string;
 }
 
 export interface Statement {

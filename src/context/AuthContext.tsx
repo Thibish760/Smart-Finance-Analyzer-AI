@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
-import type { Transaction, Budget, Statement, HealthScoreData, ForecastData } from '../types';
+import type { Transaction, Budget, Statement, HealthScoreData, ForecastData, AIInsight } from '../types';
 import {
   DEMO_USER,
   DEMO_TRANSACTIONS,
@@ -9,6 +9,7 @@ import {
   DEMO_STATEMENTS,
   DEMO_HEALTH_SCORE,
   DEMO_FORECAST,
+  DEMO_INSIGHTS,
 } from '../lib/demoData';
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
@@ -42,6 +43,7 @@ interface AuthContextType {
   statements: Statement[];
   healthScore: HealthScoreData | null;
   forecast: ForecastData | null;
+  aiInsights: AIInsight[];
   currency: string;
   currencySymbol: string;
   customCategories: string[];
@@ -348,6 +350,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       statements,
       healthScore,
       forecast,
+      aiInsights: DEMO_INSIGHTS,
       currency,
       currencySymbol,
       customCategories,
