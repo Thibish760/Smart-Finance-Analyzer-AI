@@ -60,11 +60,25 @@ export const AIAssistant: React.FC = () => {
       .reduce((sum, t) => sum + Number(t.amount || 0), 0);
 
     const catTotals: Record<string, number> = {};
+    const merchantTotals: Record<string, number> = {};
+
     transactions.forEach(t => {
       if (t.type === 'expense') {
         catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount || 0);
+        if (t.merchant) {
+          merchantTotals[t.merchant] = (merchantTotals[t.merchant] || 0) + Number(t.amount || 0);
+        }
       }
     });
+
+    const recentTxList = transactions.slice(0, 15).map(t => ({
+      date: t.date,
+      description: t.description,
+      merchant: t.merchant || 'General',
+      category: t.category,
+      type: t.type,
+      amount: t.amount
+    }));
 
     const financialContext = {
       user_name: userName,
@@ -72,6 +86,9 @@ export const AIAssistant: React.FC = () => {
       total_expenses: totalExpenses,
       net_balance: totalIncome - totalExpenses,
       category_spending: catTotals,
+      top_merchants: merchantTotals,
+      recent_transactions: recentTxList,
+      total_transactions_count: transactions.length,
       health_score: healthScore?.score || 84,
       forecast_next_month: forecast?.predicted_expenses || 54800
     };

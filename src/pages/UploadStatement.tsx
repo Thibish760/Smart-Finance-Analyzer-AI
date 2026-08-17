@@ -85,7 +85,7 @@ export const UploadStatement: React.FC = () => {
       return;
     }
 
-    addTransactions(confirmed);
+    addTransactions(confirmed, file?.name || 'Bank Statement.pdf');
     setStep(4);
   };
 
